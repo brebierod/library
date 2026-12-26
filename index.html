@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="script.js"></script>
+
     <title>Libray</title>
 </head>
 <body>
-<form action="" method="">
-    Title: <input name="title" type="text"> <br >
-    Author: <input name="author" type="text"> <br >
-    Pages: <input name="pages" type="number"> <br >
-    Genre:  <select name="genre">
+<form action="" method="" id="book-form">
+    Title: <input name="title" type="text" id="title"> <br >
+    Author: <input name="author" type="text" id="author"> <br >
+    Pages: <input name="pages" type="number" id="pages"> <br >
+    Genre:  <select name="genre" id="genre">
     <option value="non-fiction" id="non-fiction">non-fiction</option>
     <option value="horror" id="horror">horror</option>
     <option value="fantasy" id="fantasy">fantasy</option>
@@ -19,9 +19,10 @@
     <option value="fiction" id="fiction">fiction</option>
     <option value="sci-fi" id="sci-fi">sci-fi</option>
   </select><br>
-    Read? <input name="read" type="checkbox" id="read">
-<button type="submit">Add Book to Library</button>
+    Read? <input name="read" type="checkbox" id="read" value="true">
+<button type="submit" id="submitBtn">Add Book to Library</button>
 </form>
 
 </body>
+    <script src="script.js"></script>
 </html>
