@@ -11,6 +11,11 @@ function Book(title, author, pages, genre, read) {
 
 function addBookToLibrary() {
     // take params, create a book then store it in the array
-    let newBook = new Book(title, author, pages, genre, read);
-    myLibrary.push(newBook);
+    let title = docoment.getElementById("title").value;
+    let author = document.getElementById("author").value;
+    let pages = document.getElementById("pages").value;
+    let genre = document.getElementById("genre").value;
+    let read = document.getElementById("read").value;
+    let para = new Book(title, author, pages, genre, read);
+    myLibrary.push(para);
 }
