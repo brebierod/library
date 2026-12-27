@@ -1,12 +1,25 @@
 const myLibrary = [];
 
-function Book(title, author, pages, genre, read) {
+function Book(title, author, pages, read) {
     // the constructor...
     this.title = title,
         this.author = author,
         this.pages = pages,
-        this.genre = genre,
         this.read = read
+}
+
+function createCard() {
+    let cardDiv = document.createElement('div');
+    let cardTitle = document.createElement('h1');
+    cardTitle.textContent = this.title;
+    let cardAuthor = document.createElement('p');
+    cardAuthor.textContent = this.author;
+    let cardPages = document.createElement('span');
+    cardPages.textContent = this.pages;
+    cardDiv.appendChild(cardTitle);
+    cardDiv.appendChild(cardAuthor);
+    cardDiv.appendChild(cardPages);
+    document.getElementById('cards').appendChild(cardDiv);
 }
 
 function addBookToLibrary() {
@@ -15,9 +28,9 @@ function addBookToLibrary() {
     let author = document.getElementById("author").value;
     let pages = document.getElementById("pages").value;
     let read = document.getElementById("read").checked;
-    let newBook = new Book(title, author, pages, genre, read);
+    let newBook = new Book(title, author, pages, read);
     myLibrary.push(newBook);
-    alert("Book added~!");
+    createCard();
 }
 
 let bookForm = document.getElementById("book-form");
@@ -28,6 +41,6 @@ bookForm.addEventListener("submit", function () {
 
 function checkBooks() {
     for (let i = 0; i < myLibrary.length; i++) {
-        alert(myLibrary[i]);
+        createCard();
     }
 }
