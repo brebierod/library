@@ -26,7 +26,7 @@ function createCard(i) {
     cardDiv.appendChild(cardAuthor);
     cardDiv.appendChild(cardPages);
     document.getElementById('cards').appendChild(cardDiv);
-    document.getElementById('cards').classList.add("cards");
+    cardDiv.classList.add("card");
 }
 
 function addBookToLibrary() {
