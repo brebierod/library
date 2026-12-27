@@ -1,0 +1,13 @@
+.card {
+  background-color: #eee;
+  height: 200px;
+  width: 300px;
+  outline: red solid 1px;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+}
+
+span {
+  font-size: 12px;
+}

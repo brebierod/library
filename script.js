@@ -8,14 +8,20 @@ function Book(title, author, pages, read) {
         this.read = read
 }
 
-function createCard() {
+let book1 = new Book("Atomic Habits", "James Clear", 201, true);
+let book2 = new Book("Lord of the Rings: Fellowship of the Ring", "J.R.R. Tolkien", 423, false);
+
+myLibrary.push(book1, book2);
+
+
+function createCard(i) {
     let cardDiv = document.createElement('div');
     let cardTitle = document.createElement('h1');
-    cardTitle.textContent = this.title;
+    cardTitle.textContent = myLibrary[i].title;
     let cardAuthor = document.createElement('p');
-    cardAuthor.textContent = this.author;
+    cardAuthor.textContent = myLibrary[i].author;
     let cardPages = document.createElement('span');
-    cardPages.textContent = this.pages;
+    cardPages.textContent = myLibrary[i].pages;
     cardDiv.appendChild(cardTitle);
     cardDiv.appendChild(cardAuthor);
     cardDiv.appendChild(cardPages);
@@ -30,7 +36,7 @@ function addBookToLibrary() {
     let read = document.getElementById("read").checked;
     let newBook = new Book(title, author, pages, read);
     myLibrary.push(newBook);
-    createCard();
+    addCards();
 }
 
 let bookForm = document.getElementById("book-form");
@@ -39,8 +45,8 @@ bookForm.addEventListener("submit", function () {
     addBookToLibrary();
 });
 
-function checkBooks() {
+function addCards() {
     for (let i = 0; i < myLibrary.length; i++) {
-        createCard();
+        createCard(i);
     }
 }
