@@ -16,12 +16,16 @@ myLibrary.push(book1, book2);
 
 function createCard(i) {
     let cardDiv = document.createElement('div');
+    let cardRemoveBtn = document.createElement('div');
     let cardTitle = document.createElement('h1');
     cardTitle.textContent = myLibrary[i].title;
     let cardAuthor = document.createElement('p');
     cardAuthor.textContent = myLibrary[i].author;
     let cardPages = document.createElement('span');
     cardPages.textContent = myLibrary[i].pages;
+    cardDiv.appendChild(cardRemoveBtn);
+    cardRemoveBtn.classList.add("removeBtn");
+    cardRemoveBtn.textContent = "X";
     cardDiv.appendChild(cardTitle);
     cardDiv.appendChild(cardAuthor);
     cardDiv.appendChild(cardPages);
