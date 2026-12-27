@@ -2,7 +2,7 @@ const myLibrary = [];
 
 function Book(title, author, pages, genre, read) {
     // the constructor...
-     this.title = title,
+    this.title = title,
         this.author = author,
         this.pages = pages,
         this.genre = genre,
@@ -22,7 +22,13 @@ function addBookToLibrary() {
 }
 
 let bookForm = document.getElementById("book-form");
-bookForm.addEventListener("submit", function() {
+bookForm.addEventListener("submit", function () {
     event.preventDefault();
     addBookToLibrary();
 });
+
+function checkBooks() {
+    for (let i = 0; i < myLibrary.length; i++) {
+        alert(myLibrary[i]);
+    }
+}
