@@ -26,6 +26,7 @@ function createCard(i) {
     cardDiv.appendChild(cardAuthor);
     cardDiv.appendChild(cardPages);
     document.getElementById('cards').appendChild(cardDiv);
+    document.getElementById('cards').classList.add("cards");
 }
 
 function addBookToLibrary() {
@@ -46,6 +47,7 @@ bookForm.addEventListener("submit", function () {
 });
 
 function addCards() {
+    document.getElementById('cards').innerHTML = "";
     for (let i = 0; i < myLibrary.length; i++) {
         createCard(i);
     }
