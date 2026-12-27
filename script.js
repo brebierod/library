@@ -14,7 +14,6 @@ function addBookToLibrary() {
     let title = document.getElementById("title").value;
     let author = document.getElementById("author").value;
     let pages = document.getElementById("pages").value;
-    let genre = document.getElementById("genre").value;
     let read = document.getElementById("read").checked;
     let newBook = new Book(title, author, pages, genre, read);
     myLibrary.push(newBook);
