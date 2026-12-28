@@ -1,28 +1,31 @@
 let myLibrary = [];
 
-function Book(title, author, pages, read, id) {
+function Book(title, author, pages, read) {
     // the constructor...
     this.title = title,
         this.author = author,
         this.pages = pages,
         this.read = read
-        //Generates random id to help arrange and delete array items/cards
-        this.id = crypto.randomUUID();
+    //Generates random id to help arrange and delete array items/cards
+    this.id = crypto.randomUUID();
+    this.toggleRead = function () {
+        if (this.read = true) { this.read = false } else { this.read = true };
+    }
 }
 
-//Example books for display purposes, deleted after code works
+//Example books for display purposes, delete after code works
 let book1 = new Book("Atomic Habits", "James Clear", 201, true);
 let book2 = new Book("Lord of the Rings: Fellowship of the Ring", "J.R.R. Tolkien", 423, false);
 myLibrary.push(book1, book2);
 addCards();
 
 function deleteCard() {
-     event.target.parentNode.remove();
-      myLibrary = myLibrary.filter(item => {return item.id != event.target.parentNode.getAttribute("data-index-number")});
-    };
+    event.target.parentNode.remove();
+    myLibrary = myLibrary.filter(item => { return item.id != event.target.parentNode.getAttribute("data-index-number") });
+};
 
 function createCard(i) {
-    //Initializing DOM elements
+    //Card with book information
     let cardDiv = document.createElement('div');
     let cardRemoveBtn = document.createElement('div');
     let cardTitle = document.createElement('h1');
@@ -30,21 +33,67 @@ function createCard(i) {
     let cardAuthor = document.createElement('p');
     cardAuthor.textContent = myLibrary[i].author;
     let cardPages = document.createElement('span');
-    cardPages.textContent = myLibrary[i].pages;
-    cardDiv.appendChild(cardRemoveBtn);
-    cardRemoveBtn.classList.add("removeBtn");
-    cardRemoveBtn.textContent = "X";
-    //Remove function added to X button
-    cardRemoveBtn.addEventListener('click', event => {
-    deleteCard();
+    cardPages.textContent = myLibrary[i].pages + " pages";
+    let cardRead = document.createElement('div');
+    //Checkbox/slider for read status
+    let cardReadInput = document.createElement('input');
+    cardReadInput.setAttribute("type", "checkbox");
+    let slider = document.createElement('span');
+    let readStatus = document.createElement('p');
+    cardRead.appendChild(readStatus);
+    cardRead.appendChild(cardReadInput);
+    cardRead.appendChild(slider);
+    checkTrue();
+    function checkTrue() {
+        if (myLibrary[i].read == true) {
+            slider.classList.add("true");
+            slider.classList.remove("false");
+            cardReadInput.setAttribute("checked", "checked");
+            readStatus.textContent ="You've read this!";
+        } else {
+            slider.classList.add("false");
+            slider.classList.remove("true");
+            cardReadInput.removeAttribute("checked");
+             readStatus.textContent = "Not yet read!";
+        }
+    }
+    cardReadInput.addEventListener('click', function () {
+        let idCheck = event.target.parentNode.parentNode.getAttribute("data-index-number");
+        for (let i = 0; i < myLibrary.length; i++) {
+            console.log(myLibrary[i].id);
+            console.log(idCheck);
+            console.log(myLibrary[i].id == idCheck);
+            if (myLibrary[i].id == idCheck && myLibrary[i].read == true) {
+                myLibrary[i].read = false;
+                checkTrue();
+                break;
+            }
+            else if (myLibrary[i].id == idCheck && myLibrary[i].read == false) { 
+                myLibrary[i].read = true;
+                checkTrue();
+                break;
+            } 
+            else {
+                continue;
+            }
+        };
     });
-    //Create card in DOM
-    cardDiv.appendChild(cardTitle);
-    cardDiv.appendChild(cardAuthor);
-    cardDiv.appendChild(cardPages);
-    document.getElementById('cards').appendChild(cardDiv);
-    //Add class to card for styling
-    cardDiv.classList.add("card");
+        // checkTrue();
+cardDiv.appendChild(cardRemoveBtn);
+cardRemoveBtn.classList.add("removeBtn");
+cardRemoveBtn.textContent = "X";
+//Remove function added to X button
+cardRemoveBtn.addEventListener('click', event => {
+    deleteCard();
+});
+//Create card in DOM
+cardDiv.appendChild(cardTitle);
+cardDiv.appendChild(cardAuthor);
+cardDiv.appendChild(cardPages);
+cardDiv.append(cardRead);
+document.getElementById('cards').appendChild(cardDiv);
+//Add class to card for styling
+cardDiv.classList.add("card");
 }
 
 function addBookToLibrary() {
