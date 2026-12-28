@@ -1,3 +1,41 @@
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+    width: 100vw;
+    background-color: #225122;
+    margin: 0;
+    color: white;
+    padding: 0 24px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+}
+
+nav button {
+    background-color: white;
+    color: #225122;
+    border: none;
+    width: fit-content;
+    padding: 8px 12px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+}
+
+nav p.icon {
+    display: inline;
+    font-weight: bolder;
+    font-size: 24px;
+    padding-left: 8px;
+}
+
 #cards {
     margin: 24px;
     display: flex;
@@ -24,7 +62,7 @@
     display: grid;
     grid-template: 25px 1fr 1fr 1fr 1fr / 25px 8fr 1fr;
     background-color: #eee;
-    height: 150px;
+    height: 185px;
     width: 250px;
     padding: 12px;
     border-radius: 10px;
