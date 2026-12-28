@@ -35,10 +35,12 @@ function createCard(i) {
     let cardPages = document.createElement('span');
     cardPages.textContent = myLibrary[i].pages + " pages";
     let cardRead = document.createElement('div');
+    cardRead.classList.add("toggle-switch")
     //Checkbox/slider for read status
     let cardReadInput = document.createElement('input');
     cardReadInput.setAttribute("type", "checkbox");
     let slider = document.createElement('span');
+    slider.classList.add("slider")
     let readStatus = document.createElement('p');
     cardRead.appendChild(readStatus);
     cardRead.appendChild(cardReadInput);
@@ -60,9 +62,6 @@ function createCard(i) {
     cardReadInput.addEventListener('click', function () {
         let idCheck = event.target.parentNode.parentNode.getAttribute("data-index-number");
         for (let i = 0; i < myLibrary.length; i++) {
-            console.log(myLibrary[i].id);
-            console.log(idCheck);
-            console.log(myLibrary[i].id == idCheck);
             if (myLibrary[i].id == idCheck && myLibrary[i].read == true) {
                 myLibrary[i].read = false;
                 checkTrue();
