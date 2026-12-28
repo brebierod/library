@@ -34,7 +34,8 @@ function createCard(i) {
     cardAuthor.textContent = myLibrary[i].author;
     let cardPages = document.createElement('span');
     cardPages.textContent = myLibrary[i].pages + " pages";
-    let cardRead = document.createElement('div');
+    let cardReadDiv = document.createElement('div');
+    let cardRead = document.createElement('label');
     cardRead.classList.add("toggle-switch")
     //Checkbox/slider for read status
     let cardReadInput = document.createElement('input');
