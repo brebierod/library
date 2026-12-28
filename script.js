@@ -56,7 +56,7 @@ function createCard(i) {
             slider.classList.add("false");
             slider.classList.remove("true");
             cardReadInput.removeAttribute("checked");
-             readStatus.textContent = "Not yet read!";
+             readStatus.textContent = "Have you finished this?";
         }
     }
     cardReadInput.addEventListener('click', function () {
