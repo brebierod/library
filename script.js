@@ -9,7 +9,7 @@ function Book(title, author, pages, read) {
     //Generates random id to help arrange and delete array items/cards
     this.id = crypto.randomUUID();
     this.toggleRead = function () {
-        if (this.read = true) { this.read = false } else { this.read = true };
+        if (this.read == true) { return this.read = false } else { return this.read = true };
     }
 }
 
@@ -68,12 +68,12 @@ function createCard(i) {
         let idCheck = event.target.parentNode.parentNode.getAttribute("data-index-number");
         for (let i = 0; i < myLibrary.length; i++) {
             if (myLibrary[i].id == idCheck && myLibrary[i].read == true) {
-                myLibrary[i].read = false;
+                myLibrary[i].toggleRead();
                 checkTrue();
                 break;
             }
             else if (myLibrary[i].id == idCheck && myLibrary[i].read == false) { 
-                myLibrary[i].read = true;
+                myLibrary[i].toggleRead();
                 checkTrue();
                 break;
             } 
@@ -138,6 +138,7 @@ openFormBtn.addEventListener("click", function(){
     modal.classList.remove("hidden");
 })
 
+//Create card and assign matching object attriubute to card
 function addCards() {
     document.getElementById('cards').innerHTML = "";
     for (let i = 0; i < myLibrary.length; i++) {
