@@ -3,6 +3,10 @@
     box-sizing: border-box;
 }
 
+html, body {
+    height: 70vh;
+}
+
 nav {
     display: flex;
     justify-content: center;
@@ -223,4 +227,13 @@ form button {
 
 .toggle-switch input:checked+.slider::before {
     transform: translateX(26px);
+}
+
+footer {
+    background-color: #225122;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0 200px 0;
 }
