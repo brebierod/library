@@ -1,5 +1,42 @@
 let myLibrary = [];
 
+initializePage();
+
+function initializePage() {
+    if (localStorage.length == 0) {
+        let example = new Book("Atomic Habits", "James Clear", "301", false);
+        myLibrary.push(example);
+        addCards();
+    }
+    else {
+        checkStorage();
+        let num = myLibrary.length;
+        for (let i = 0; i < num; i++) {
+            myLibrary[i].id = crypto.randomUUID();
+            addCards();
+        }
+    }
+}
+
+
+function updateStorage() {
+    localStorage.clear();
+    for (let i = 0; i < myLibrary.length; i++) {
+        let object$ = localStorage.setItem("object" + [i], JSON.stringify(myLibrary[i]))
+    }
+    console.log("Memory updated");
+}
+
+function checkStorage() {
+    let num = localStorage.length;
+    for (let i = 0; i < num; i++) {
+        let object$ = localStorage.getItem("object" + [i]);
+        let parObj = JSON.parse(object$)
+        myLibrary.push(parObj);
+    }
+    console.log("Memory updated");
+}
+
 function Book(title, author, pages, read) {
     // the constructor...
     this.title = title,
@@ -13,15 +50,10 @@ function Book(title, author, pages, read) {
     }
 }
 
-//Example books for display purposes
-let book1 = new Book("Atomic Habits", "James Clear", 201, true);
-let book2 = new Book("Lord of the Rings: Fellowship of the Ring", "J.R.R. Tolkien", 423, false);
-myLibrary.push(book1, book2);
-addCards();
-
 function deleteCard() {
     event.target.parentNode.remove();
     myLibrary = myLibrary.filter(item => { return item.id != event.target.parentNode.getAttribute("data-index-number") });
+    updateStorage();
 };
 
 function createCard(i) {
@@ -54,12 +86,12 @@ function createCard(i) {
             slider.classList.add("true");
             slider.classList.remove("false");
             cardReadInput.setAttribute("checked", "checked");
-            readStatus.textContent ="You've read this!";
+            readStatus.textContent = "You've read this!";
         } else {
             slider.classList.add("false");
             slider.classList.remove("true");
             cardReadInput.removeAttribute("checked");
-             readStatus.textContent = "Have you finished this?";
+            readStatus.textContent = "Have you finished this?";
         }
     }
 
@@ -72,37 +104,38 @@ function createCard(i) {
                 checkTrue();
                 break;
             }
-            else if (myLibrary[i].id == idCheck && myLibrary[i].read == false) { 
+            else if (myLibrary[i].id == idCheck && myLibrary[i].read == false) {
                 myLibrary[i].toggleRead();
                 checkTrue();
                 break;
-            } 
+            }
             else {
                 continue;
             }
         };
     });
 
-//Adding removeBtn to div
-cardDiv.appendChild(cardRemoveBtn);
-cardRemoveBtn.classList.add("remove-btn");
-cardRemoveBtn.textContent = "X";
+    //Adding removeBtn to div
+    cardDiv.appendChild(cardRemoveBtn);
+    cardRemoveBtn.classList.add("remove-btn");
+    cardRemoveBtn.textContent = "X";
 
-//Remove function added to X button
-cardRemoveBtn.addEventListener('click', event => {
-    deleteCard();
-});
+    //Remove function added to X button
+    cardRemoveBtn.addEventListener('click', event => {
+        deleteCard();
+    });
 
-//Create card in DOM
-cardDiv.appendChild(cardTitle);
-cardDiv.appendChild(cardAuthor);
-cardDiv.appendChild(cardPages);
-cardDiv.append(cardRead);
-document.getElementById('cards').appendChild(cardDiv);
+    //Add card in to #cards div
+    cardDiv.appendChild(cardTitle);
+    cardDiv.appendChild(cardAuthor);
+    cardDiv.appendChild(cardPages);
+    cardDiv.append(cardRead);
+    document.getElementById('cards').appendChild(cardDiv);
 
-//Add class to card for styling
-cardDiv.classList.add("card");
+    //Add class to card for styling
+    cardDiv.classList.add("card");
 }
+
 
 function addBookToLibrary() {
     //Allows user input to create object with ob. constructor
@@ -126,14 +159,14 @@ bookForm.addEventListener("submit", function () {
 
 //Allow user to close modal without adding book
 let closeBtn = document.getElementById("close-btn");
-closeBtn.addEventListener("click", function(){
+closeBtn.addEventListener("click", function () {
     let modal = document.getElementById("modal");
     modal.classList.add("hidden");
 })
 
 //Add book button opens form and hidden modal
 let openFormBtn = document.getElementById("open-form-btn");
-openFormBtn.addEventListener("click", function(){
+openFormBtn.addEventListener("click", function () {
     let modal = document.getElementById("modal");
     modal.classList.remove("hidden");
 })
@@ -147,5 +180,6 @@ function addCards() {
         let targetNode = document.getElementsByClassName("card")[i];
         targetNode.setAttribute("data-index-number", dataId);
     }
+    updateStorage();
 }
 
