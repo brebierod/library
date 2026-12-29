@@ -100,12 +100,12 @@ function createCard(i) {
         let idCheck = event.target.parentNode.parentNode.getAttribute("data-index-number");
         for (let i = 0; i < myLibrary.length; i++) {
             if (myLibrary[i].id == idCheck && myLibrary[i].read == true) {
-                myLibrary[i].toggleRead();
+                myLibrary[i].read = false;
                 checkTrue();
                 break;
             }
             else if (myLibrary[i].id == idCheck && myLibrary[i].read == false) {
-                myLibrary[i].toggleRead();
+                myLibrary[i].read = true;
                 checkTrue();
                 break;
             }
