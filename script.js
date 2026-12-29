@@ -60,7 +60,7 @@ function createCard(i) {
     //Card with book information
     let cardDiv = document.createElement('div');
     let cardRemoveBtn = document.createElement('div');
-    let cardTitle = document.createElement('h1');
+    let cardTitle = document.createElement('h2');
     cardTitle.textContent = myLibrary[i].title;
     let cardAuthor = document.createElement('p');
     cardAuthor.textContent = myLibrary[i].author;
