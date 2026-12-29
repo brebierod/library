@@ -121,7 +121,7 @@ form button {
     flex-flow: row wrap;
 }
 
-.removeBtn {
+.remove-btn {
     background-color: rgb(72, 94, 86);
     color: #eee;
     text-align: right;

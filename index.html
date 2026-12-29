@@ -14,11 +14,12 @@
             <div>
                 <h1>My Library</h1><img src="./img/book.svg" alt="book icon">
             </div>
-            <div><button>Add a Book <p class="icon">+</p></button></div>
+            <div><button id="open-form-btn">Add a Book <p class="icon">+</p></button></div>
         </div>
     </nav>
-    <div class="modal hidden">
+    <div class="modal hidden" id="modal">
         <form action="" method="" id="book-form">
+<div class="remove-btn" id="close-btn">X</div><br>
             Title: <input name="title" type="text" id="title"> <br>
             Author: <input name="author" type="text" id="author"> <br>
             Pages: <input name="pages" type="number" id="pages"> <br><br>

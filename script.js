@@ -80,7 +80,7 @@ function createCard(i) {
     });
         // checkTrue();
 cardDiv.appendChild(cardRemoveBtn);
-cardRemoveBtn.classList.add("removeBtn");
+cardRemoveBtn.classList.add("remove-btn");
 cardRemoveBtn.textContent = "X";
 //Remove function added to X button
 cardRemoveBtn.addEventListener('click', event => {
@@ -111,7 +111,22 @@ let bookForm = document.getElementById("book-form");
 bookForm.addEventListener("submit", function () {
     event.preventDefault();
     addBookToLibrary();
+    let modal = document.getElementById("modal");
+    modal.classList.add("hidden");
 });
+
+let closeBtn = document.getElementById("close-btn");
+
+closeBtn.addEventListener("click", function(){
+    let modal = document.getElementById("modal");
+    modal.classList.add("hidden");
+})
+
+let openFormBtn = document.getElementById("open-form-btn");
+openFormBtn.addEventListener("click", function(){
+    let modal = document.getElementById("modal");
+    modal.classList.remove("hidden");
+})
 
 function addCards() {
     document.getElementById('cards').innerHTML = "";
