@@ -13,7 +13,7 @@ function Book(title, author, pages, read) {
     }
 }
 
-//Example books for display purposes, delete after code works
+//Example books for display purposes
 let book1 = new Book("Atomic Habits", "James Clear", 201, true);
 let book2 = new Book("Lord of the Rings: Fellowship of the Ring", "J.R.R. Tolkien", 423, false);
 myLibrary.push(book1, book2);
@@ -46,6 +46,8 @@ function createCard(i) {
     cardRead.appendChild(readStatus);
     cardRead.appendChild(cardReadInput);
     cardRead.appendChild(slider);
+
+    //Styles toggle button based on if this.read = true || false
     checkTrue();
     function checkTrue() {
         if (myLibrary[i].read == true) {
@@ -60,6 +62,8 @@ function createCard(i) {
              readStatus.textContent = "Have you finished this?";
         }
     }
+
+    //Checks for match between object id and target node, then toggles this.read
     cardReadInput.addEventListener('click', function () {
         let idCheck = event.target.parentNode.parentNode.getAttribute("data-index-number");
         for (let i = 0; i < myLibrary.length; i++) {
@@ -78,26 +82,30 @@ function createCard(i) {
             }
         };
     });
-        // checkTrue();
+
+//Adding removeBtn to div
 cardDiv.appendChild(cardRemoveBtn);
 cardRemoveBtn.classList.add("remove-btn");
 cardRemoveBtn.textContent = "X";
+
 //Remove function added to X button
 cardRemoveBtn.addEventListener('click', event => {
     deleteCard();
 });
+
 //Create card in DOM
 cardDiv.appendChild(cardTitle);
 cardDiv.appendChild(cardAuthor);
 cardDiv.appendChild(cardPages);
 cardDiv.append(cardRead);
 document.getElementById('cards').appendChild(cardDiv);
+
 //Add class to card for styling
 cardDiv.classList.add("card");
 }
 
 function addBookToLibrary() {
-    // take params, create a book then store it in the array
+    //Allows user input to create object with ob. constructor
     let title = document.getElementById("title").value;
     let author = document.getElementById("author").value;
     let pages = document.getElementById("pages").value;
@@ -107,6 +115,7 @@ function addBookToLibrary() {
     addCards();
 }
 
+//Make form button function to create cards and hide modal
 let bookForm = document.getElementById("book-form");
 bookForm.addEventListener("submit", function () {
     event.preventDefault();
@@ -115,13 +124,14 @@ bookForm.addEventListener("submit", function () {
     modal.classList.add("hidden");
 });
 
+//Allow user to close modal without adding book
 let closeBtn = document.getElementById("close-btn");
-
 closeBtn.addEventListener("click", function(){
     let modal = document.getElementById("modal");
     modal.classList.add("hidden");
 })
 
+//Add book button opens form and hidden modal
 let openFormBtn = document.getElementById("open-form-btn");
 openFormBtn.addEventListener("click", function(){
     let modal = document.getElementById("modal");
