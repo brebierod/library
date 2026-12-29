@@ -10,15 +10,23 @@
 
 <body>
     <nav>
-        <h1>My Library</h1><button>Add a Book <p class="icon">+</p></button></nav>
-<form class=" hidden" action="" method="" id="book-form">
-                Title: <input name="title" type="text" id="title"> <br>
-                Author: <input name="author" type="text" id="author"> <br>
-                Pages: <input name="pages" type="number" id="pages"> <br><br>
-                Read? <input name="read" type="checkbox" id="read" value="true">
-                <button type="submit" id="submitBtn">Add Book to Library</button>
-                </form>
-            <div id="cards"></div>
+        <div class="wrapper">
+            <div>
+                <h1>My Library</h1><img src="./img/book.svg" alt="book icon">
+            </div>
+            <div><button>Add a Book <p class="icon">+</p></button></div>
+        </div>
+    </nav>
+    <div class="modal">
+        <form class=" hidden" action="" method="" id="book-form">
+            Title: <input name="title" type="text" id="title"> <br>
+            Author: <input name="author" type="text" id="author"> <br>
+            Pages: <input name="pages" type="number" id="pages"> <br><br>
+            Read? <input name="read" type="checkbox" id="read" value="true">
+            <button type="submit" id="submitBtn">Add Book to Library</button>
+        </form>
+    </div>
+    <div id="cards"></div>
 </body>
 <script src="script.js"></script>
 
