@@ -113,6 +113,7 @@ function createCard(i) {
                 continue;
             }
         };
+        updateStorage();
     });
 
     //Adding removeBtn to div
