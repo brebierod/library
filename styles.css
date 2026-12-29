@@ -3,7 +3,8 @@
     box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
     height: fit-content;
 }
 
@@ -73,7 +74,7 @@ div.modal {
 }
 
 div.modal.hidden {
-        display: none;
+    display: none;
 }
 
 form {
@@ -103,7 +104,7 @@ form input[name="read"] {
 }
 
 form button {
-        background-color: #225122;
+    background-color: #225122;
     color: #ffffff;
     border: none;
     width: fit-content;
@@ -141,7 +142,7 @@ form button {
 
 .card {
     display: grid;
-    grid-template:1fr 1fr .75fr 1fr 1fr / 25px 8fr 1fr;
+    grid-template: 1fr 1fr .75fr 1fr 1fr / 25px 8fr 1fr;
     background-color: #eee;
     height: 185px;
     width: 250px;
@@ -153,9 +154,12 @@ form button {
 .card h2 {
     grid-area: 1 / 1 / 3 / 3;
     overflow: hidden;
-    text-overflow: ellipsis;
-    /* white-space: nowrap; */
-    max-height: 50px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* number of lines to show */
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    max-height: 40px;
     max-width: 200px;
     font-size: 18px;
     line-height: 20px;
@@ -249,7 +253,7 @@ footer {
         font-size: 24px;
     }
 
-    h1 + img {
+    h1+img {
         height: 24px;
         width: 24px;
     }
